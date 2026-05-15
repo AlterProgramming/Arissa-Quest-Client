@@ -1,0 +1,4 @@
+﻿<Solution>
+  <Project Path="Arissa.UnityClient.Editor.csproj" />
+  <Project Path="Arissa.UnityClient.csproj" />
+</Solution>

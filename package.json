@@ -1,0 +1,15 @@
+{
+  "name": "arissa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Immersive developer control plane for Meta Quest.",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

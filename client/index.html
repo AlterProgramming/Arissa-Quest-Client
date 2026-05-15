@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07111d" />
+    <title>Arissa Quest Client</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="masthead">
+        <div class="masthead-top">
+            <div class="stack">
+            <h1>Arissa Quest Client</h1>
+            <p class="lead">
+              Headset-first control surface for the Quest HTTPS entrypoint. Open it in Quest, send safe text commands,
+              capture voice drafts, and keep the response history visible in one place.
+            </p>
+          </div>
+          <div class="status-row">
+            <div class="badge"><span class="dot" id="bridge-dot"></span><span id="bridge-status">Bridge idle</span></div>
+            <div class="badge"><span class="dot warn" id="mic-dot"></span><span id="mic-status">Mic ready</span></div>
+            <div class="badge"><span class="dot" id="session-dot"></span><span id="session-status">Session not set</span></div>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <div class="badge">Open in Quest</div>
+          <div class="badge">Bridge API: `POST /v1/connect`, `GET /health`, `POST /v1/commands`</div>
+          <div class="badge">Voice capture requires HTTPS or localhost</div>
+        </div>
+      </section>
+
+      <section class="workbench-shell">
+        <section class="command-dock" id="command-dock">
+          <div class="command-dock-head">
+            <div>
+              <h2>Command Dock</h2>
+              <p class="micro-copy">Terminal-first entry. Pick a preset, confirm the arguments, and send from one place.</p>
+            </div>
+            <div class="actions">
+              <button id="dock-send-command" type="button">Send Command</button>
+            </div>
+          </div>
+
+          <div class="state-band" aria-label="Command workflow state">
+            <span class="state-chip" id="voice-state">Voice: idle</span>
+            <span class="state-chip" id="command-state">Command: waiting</span>
+            <span class="state-chip" id="approval-state">Approval: off</span>
+          </div>
+
+          <div class="command-presets" aria-label="Preset commands">
+            <button class="command-chip safe" type="button" data-preset-command="status" data-preset-args="{}">
+              <strong>status</strong>
+              <span>bridge health</span>
+            </button>
+            <button class="command-chip safe" type="button" data-preset-command="projects" data-preset-args="{&quot;limit&quot;:8}">
+              <strong>projects</strong>
+              <span>workspace list</span>
+            </button>
+            <button class="command-chip safe" type="button" data-preset-command="project-summary" data-preset-args="{}">
+              <strong>project-summary</strong>
+              <span>one-shot briefing</span>
+            </button>
+            <button class="command-chip safe" type="button" data-preset-command="inspect-path" data-preset-args="{&quot;path&quot;:&quot;src&quot;}">
+              <strong>inspect-path</strong>
+              <span>open src/ fast</span>
+            </button>
+            <button class="command-chip safe" type="button" data-preset-command="git-status" data-preset-args="{}">
+              <strong>git-status</strong>
+              <span>repo state</span>
+            </button>
+            <button class="command-chip safe" type="button" data-preset-command="session-summary" data-preset-args="{}">
+              <strong>session-summary</strong>
+              <span>recent session state</span>
+            </button>
+          </div>
+
+          <div class="command-dock-grid">
+            <div class="field">
+              <label for="dock-command-input">Text Command</label>
+              <input
+                id="dock-command-input"
+                name="dock-command-input"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="projects, list-dir, read-file, search, quest-status"
+              />
+            </div>
+            <div class="field">
+              <label for="dock-args-input">Arguments JSON</label>
+              <textarea id="dock-args-input" name="dock-args-input" spellcheck="false" placeholder="{}"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <div class="workbench-head">
+          <div>
+            <h2>Spatial Workbench</h2>
+            <p class="micro-copy">Terminal-first layout for Codex sessions. Use Arissa focus mode instead of Quest fullscreen when you still want the Quest grab bar available.</p>
+          </div>
+          <div class="dock-actions">
+            <button class="ghost" id="jump-dock" type="button">Focus Dock</button>
+            <button class="ghost" id="jump-timeline" type="button">Focus Timeline</button>
+            <button class="ghost" id="jump-commands" type="button">Focus Commands</button>
+            <button class="ghost" id="view-mode" type="button">Debug View</button>
+            <button class="ghost" id="layout-reset" type="button">Reset Layout</button>
+            <button class="ghost" id="layout-focus" type="button">Arissa Focus</button>
+          </div>
+        </div>
+
+        <div class="snap-rail" aria-hidden="true">
+          <span>Left Rail</span>
+          <span>Center Lane</span>
+          <span>Right Rail</span>
+        </div>
+
+        <section class="workbench" id="workbench">
+          <section class="panel spatial-panel" data-panel-id="connection">
+            <div class="panel-dragbar">
+              <div>
+                <span class="panel-kicker">Control</span>
+                <strong>Connection</strong>
+              </div>
+              <div class="panel-actions">
+                <button class="ghost panel-dock" data-dock-target="left" type="button">Left</button>
+                <button class="ghost panel-dock" data-dock-target="center" type="button">Center</button>
+                <button class="ghost panel-dock" data-dock-target="right" type="button">Right</button>
+              </div>
+            </div>
+            <div class="panel-head">
+              <div>
+                <h2>Connection</h2>
+                <p>Point this client at the Quest HTTPS URL. The bridge URL is only the local upstream behind it.</p>
+              </div>
+              <button class="ghost" id="refresh-bridge" type="button">Refresh</button>
+            </div>
+
+            <div class="fields">
+              <div class="row">
+                <div class="field">
+                  <label for="bridge-url">Quest HTTPS URL</label>
+                  <input id="bridge-url" name="bridge-url" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="field">
+                  <label for="session-id">Session ID</label>
+                  <input id="session-id" name="session-id" autocomplete="off" spellcheck="false" />
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="device-label">Device Label</label>
+                  <input id="device-label" name="device-label" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="field">
+                  <label for="source">Source Label</label>
+                  <input id="source" name="source" autocomplete="off" spellcheck="false" />
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="command-select">Known Command</label>
+                  <select id="command-select"></select>
+                </div>
+                <div class="field">
+                  <label for="command-input">Text Command</label>
+                  <input
+                    id="command-input"
+                    name="command-input"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Type status, https-status, git-status, run-tests, or another known command"
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="args-input">Arguments JSON</label>
+                <textarea id="args-input" name="args-input" spellcheck="false" placeholder="{}"></textarea>
+              </div>
+
+              <div class="approval-strip">
+                <label class="approval-toggle" for="approval-toggle">
+                  <input id="approval-toggle" name="approval-toggle" type="checkbox" />
+                  <span>Approve the selected risky command</span>
+                </label>
+                <div class="micro-copy" id="approval-help">
+                  Safe commands run immediately. Commands marked as approval-only require this switch before the bridge
+                  will execute them.
+                </div>
+              </div>
+
+              <div class="actions">
+                <button id="connect" type="button">Connect</button>
+                <button id="send-command" type="button">Send Command</button>
+                <button id="save-settings" class="secondary" type="button">Save Settings</button>
+              </div>
+
+              <div class="micro-copy" id="bridge-help">
+                Use the Quest HTTPS URL. The bridge stays local; the HTTPS entrypoint is what the headset should open.
+              </div>
+
+              <div class="shortcut-row" aria-label="Keyboard shortcuts">
+                <span class="shortcut-chip">Ctrl + Enter send</span>
+                <span class="shortcut-chip">Alt + 1 dock</span>
+                <span class="shortcut-chip">Alt + 2 timeline</span>
+                <span class="shortcut-chip">Alt + 3 commands</span>
+                <span class="shortcut-chip">Alt + 0 reset</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel spatial-panel" data-panel-id="timeline" id="timeline-panel">
+            <div class="panel-dragbar">
+              <div>
+                <span class="panel-kicker">Session</span>
+                <strong>Codex Session</strong>
+              </div>
+              <div class="panel-actions">
+                <button class="ghost panel-dock" data-dock-target="left" type="button">Left</button>
+                <button class="ghost panel-dock" data-dock-target="center" type="button">Center</button>
+                <button class="ghost panel-dock" data-dock-target="right" type="button">Right</button>
+              </div>
+            </div>
+            <div class="panel-head">
+              <div>
+                <h2>Codex Session</h2>
+                <p>Command output is rendered as a large session feed so it reads like a terminal rather than a form-heavy dashboard.</p>
+              </div>
+              <button class="ghost" id="clear-timeline" type="button">Clear</button>
+            </div>
+
+            <div class="timeline-status" id="timeline-status" aria-live="polite">Waiting for a new response.</div>
+            <div class="timeline" id="timeline"></div>
+          </section>
+
+          <section class="panel spatial-panel" data-panel-id="mic">
+            <div class="panel-dragbar">
+              <div>
+                <span class="panel-kicker">Capture</span>
+                <strong>Mic Scaffold</strong>
+              </div>
+              <div class="panel-actions">
+                <button class="ghost panel-dock" data-dock-target="left" type="button">Left</button>
+                <button class="ghost panel-dock" data-dock-target="center" type="button">Center</button>
+                <button class="ghost panel-dock" data-dock-target="right" type="button">Right</button>
+              </div>
+            </div>
+            <div class="panel-head">
+              <div>
+                <h2>Mic Scaffold</h2>
+                <p>Record a command idea, then turn the draft into a bridge request. The client keeps the draft visible.</p>
+              </div>
+            </div>
+
+            <div class="audio-box">
+              <div class="actions">
+                <button id="start-mic" type="button">Start Recording</button>
+                <button id="stop-mic" class="secondary" type="button" disabled>Stop Recording</button>
+                <button id="resolve-voice" class="secondary" type="button">Resolve Draft</button>
+              </div>
+              <div class="state-band compact" aria-label="Voice workflow state">
+                <span class="state-chip" id="mic-state">Mic: ready</span>
+                <span class="state-chip" id="draft-state">Draft: empty</span>
+              </div>
+              <div class="field">
+                <label for="voice-draft">Voice Draft</label>
+                <textarea
+                  id="voice-draft"
+                  spellcheck="false"
+                  placeholder="Paste or transcribe the spoken command here after recording."
+                ></textarea>
+              </div>
+              <audio id="audio-preview" controls hidden></audio>
+              <div class="micro-copy" id="mic-help">
+                Secure context required for microphone access. If this page is served over plain HTTP from a local IP,
+                text commands will still work but audio capture may be blocked by the browser.
+              </div>
+            </div>
+          </section>
+
+          <section class="panel spatial-panel" data-panel-id="commands">
+            <div class="panel-dragbar">
+              <div>
+                <span class="panel-kicker">Registry</span>
+                <strong>Bridge Commands</strong>
+              </div>
+              <div class="panel-actions">
+                <button class="ghost panel-dock" data-dock-target="left" type="button">Left</button>
+                <button class="ghost panel-dock" data-dock-target="center" type="button">Center</button>
+                <button class="ghost panel-dock" data-dock-target="right" type="button">Right</button>
+              </div>
+            </div>
+            <div class="panel-head">
+              <div>
+                <h2>Bridge Commands</h2>
+                <p>Fetched from the bridge so the client stays in sync with available actions.</p>
+              </div>
+            </div>
+
+            <div class="command-list" id="command-list"></div>
+          </section>
+
+          <section class="panel spatial-panel" data-panel-id="health">
+            <div class="panel-dragbar">
+              <div>
+                <span class="panel-kicker">Bridge</span>
+                <strong>Health Check</strong>
+              </div>
+              <div class="panel-actions">
+                <button class="ghost panel-dock" data-dock-target="left" type="button">Left</button>
+                <button class="ghost panel-dock" data-dock-target="center" type="button">Center</button>
+                <button class="ghost panel-dock" data-dock-target="right" type="button">Right</button>
+              </div>
+            </div>
+            <div class="panel-head">
+              <div>
+                <h2>Last Health Check</h2>
+                <p>Live bridge and provider status.</p>
+              </div>
+            </div>
+            <div class="card" id="health-card">
+              <div class="card-head">
+                <span class="card-title">Waiting for connection</span>
+                <span>Idle</span>
+              </div>
+              <pre>Connect to the bridge to load status.</pre>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
