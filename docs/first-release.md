@@ -37,7 +37,7 @@ For local release builds, the repo now keeps those values in:
 Run:
 
 ```powershell
-cd C:\Users\jeanj\Documents\Programming\Arissa
+cd <repo_root>
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\validate-first-release.ps1
 ```
 
@@ -62,7 +62,7 @@ The validator checks:
 The release wrapper validates first, then builds with release metadata and signing:
 
 ```powershell
-cd C:\Users\jeanj\Documents\Programming\Arissa
+cd <repo_root>
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\release-unity-quest.ps1 `
   -UnityExePath "C:\Program Files\Unity\Hub\Editor\6000.4.3f1\Editor\Unity.exe" `
   -PackageName "com.arissa.client" `

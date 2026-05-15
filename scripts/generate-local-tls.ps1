@@ -1,5 +1,5 @@
 param(
-  [string]$Hostname = "arissa.home.arpa",
+  [string]$Hostname = "quest.example.internal",
   [string]$OutputDir = ".arissa/certs",
   [int]$Days = 365,
   [int]$CaDays = 3650

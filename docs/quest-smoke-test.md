@@ -56,7 +56,7 @@ node src/app.js
 ### Start the bridge with local HTTPS on this machine
 
 ```powershell
-$env:ARISSA_QUEST_HOSTNAME='arissa.home.arpa'
+$env:ARISSA_QUEST_HOSTNAME='quest.example.internal'
 $env:ARISSA_TLS_PORT='443'
 $env:ARISSA_TLS_CERT_PATH='C:\certs\arissa.pem'
 $env:ARISSA_TLS_KEY_PATH='C:\certs\arissa-key.pem'

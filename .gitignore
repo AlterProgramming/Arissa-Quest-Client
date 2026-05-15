@@ -13,6 +13,8 @@ unity/[Ll]ogs/
 unity/[Uu]ser[Ss]ettings/
 unity/[Mm]emoryCaptures/
 unity/.vs/
+unity/.utmp/
+unity/.vscode/
 unity/*.csproj
 unity/*.sln
 unity/*.user
@@ -29,3 +31,4 @@ unity/Assets/StreamingAssets/aa/
 *.apk
 *.aab
 .secrets/
+unity-archives/

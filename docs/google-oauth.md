@@ -1,6 +1,6 @@
 # Arissa Google OAuth Setup
 
-Arissa uses a Google Cloud project named `arissa-494409` for the Android OAuth 2.0 clients.
+Arissa uses a Google Cloud project named `example-project-123456` for the Android OAuth 2.0 clients.
 
 ## Current Client Mapping
 
@@ -19,7 +19,7 @@ The setup helper copies both files into the workspace so they have stable names:
 Run:
 
 ```powershell
-cd C:\Users\jeanj\Documents\Programming\Arissa
+cd <repo_root>
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-google-oauth.ps1
 ```
 

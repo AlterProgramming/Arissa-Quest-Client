@@ -35,10 +35,10 @@ That writes:
 
 - `.arissa/certs/arissa-local-ca.pem`
 - `.arissa/certs/arissa-local-ca-key.pem`
-- `.arissa/certs/arissa.home.arpa.pem`
-- `.arissa/certs/arissa.home.arpa-key.pem`
+- `.arissa/certs/quest.example.internal.pem`
+- `.arissa/certs/quest.example.internal-key.pem`
 
-Use `arissa-local-ca.pem` as the CA certificate you import on Quest. Arissa itself uses `arissa.home.arpa.pem` and `arissa.home.arpa-key.pem`.
+Use `arissa-local-ca.pem` as the CA certificate you import on Quest. Arissa itself uses `quest.example.internal.pem` and `quest.example.internal-key.pem`.
 
 ## Trust the Cert on This PC
 
@@ -68,10 +68,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\start-local-quest.ps1 -TlsPor
 
 This sets:
 
-- `ARISSA_QUEST_HOSTNAME=arissa.home.arpa`
+- `ARISSA_QUEST_HOSTNAME=quest.example.internal`
 - `ARISSA_TLS_PORT=8788`
-- `ARISSA_TLS_CERT_PATH=<repo>/.arissa/certs/arissa.home.arpa.pem`
-- `ARISSA_TLS_KEY_PATH=<repo>/.arissa/certs/arissa.home.arpa-key.pem`
+- `ARISSA_TLS_CERT_PATH=<repo>/.arissa/certs/quest.example.internal.pem`
+- `ARISSA_TLS_KEY_PATH=<repo>/.arissa/certs/quest.example.internal-key.pem`
 
 The bridge still listens on `http://localhost:8787`.
 
@@ -86,13 +86,13 @@ powershell -ExecutionPolicy Bypass -File .\scripts\start-tailnet-private-quest.p
 That script tries to resolve the machine hostname from `tailscale status --json`, generates the signed server certificate if needed, and starts Arissa with a Quest URL like:
 
 ```text
-https://msi.tail56f4a0.ts.net:8788
+https://device.tailnet.ts.net:8788
 ```
 
 If auto-detection fails, pass the hostname explicitly:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\start-tailnet-private-quest.ps1 -Hostname msi.tail56f4a0.ts.net -GenerateCert
+powershell -ExecutionPolicy Bypass -File .\scripts\start-tailnet-private-quest.ps1 -Hostname device.tailnet.ts.net -GenerateCert
 ```
 
 ## Network Requirement
@@ -100,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\start-tailnet-private-quest.p
 Your router or local DNS server must resolve:
 
 ```text
-arissa.home.arpa -> this PC's LAN IP
+quest.example.internal -> this PC's LAN IP
 ```
 
 Quest cannot use the hostname until that exists.
@@ -115,7 +115,7 @@ For Quest Browser:
 
 - if the certificate chain is trusted, HTTPS behaves like a normal secure origin
 - if the certificate chain is not trusted, page load may warn or fail, and microphone access should be assumed blocked
-- install `arissa-local-ca.pem` on the headset, not `arissa.home.arpa.pem`
+- install `arissa-local-ca.pem` on the headset, not `quest.example.internal.pem`
 
 ## Preferred Production-Like Path
 

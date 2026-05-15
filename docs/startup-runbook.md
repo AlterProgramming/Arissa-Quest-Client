@@ -98,7 +98,7 @@ Once the device is trusted and stable, the PC side can safely automate:
 3. Open Tailscale and confirm the Quest is online.
 4. Open Arissa using:
    - preferred private HTTPS path: `https://<this-machine>.tail56f4a0.ts.net:8788/`
-   - fallback HTTP path while HTTPS is not ready: `http://msi.tail56f4a0.ts.net:8787/`
+   - fallback HTTP path while HTTPS is not ready: `http://device.tailnet.ts.net:8787/`
    - raw IP fallback only if MagicDNS is failing: `http://100.72.226.109:8787/`
 5. If laptop-side control is needed, re-establish `ADB`.
 6. Only then start `scrcpy` on display `0` with `--no-audio`.

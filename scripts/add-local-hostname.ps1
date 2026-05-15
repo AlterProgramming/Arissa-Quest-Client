@@ -1,5 +1,5 @@
 param(
-  [string]$Hostname = "arissa.home.arpa",
+  [string]$Hostname = "quest.example.internal",
   [string]$Address = "127.0.0.1"
 )
 

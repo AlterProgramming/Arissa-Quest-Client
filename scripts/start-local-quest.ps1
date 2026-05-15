@@ -1,5 +1,5 @@
 param(
-  [string]$Hostname = "arissa.home.arpa",
+  [string]$Hostname = "quest.example.internal",
   [int]$TlsPort = 8788,
   [string]$CertPath = "",
   [string]$KeyPath = ""

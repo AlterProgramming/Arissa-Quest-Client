@@ -1,6 +1,6 @@
 param(
   [string]$DownloadsPath = (Join-Path $env:USERPROFILE "Downloads"),
-  [string]$ProjectId = "arissa-494409",
+  [string]$ProjectId = "example-project-123456",
   [string]$DestinationDir = (Join-Path (Split-Path -Parent $PSScriptRoot) ".secrets\google-oauth"),
   [ValidateSet('production', 'debug')]
   [string]$BuildVariant = "production",

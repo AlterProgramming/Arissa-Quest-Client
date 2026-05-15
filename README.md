@@ -133,7 +133,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\generate-local-tls.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\start-local-quest.ps1 -TlsPort 8788
 ```
 
-This produces a private local CA and a signed server certificate for `arissa.home.arpa`. Desktop browsers can trust the CA on this PC, and Quest Browser will only treat Arissa as trusted if that CA is trusted on the headset. Without that trust, the page may still load behind a certificate warning, but microphone access remains unreliable or blocked.
+This produces a private local CA and a signed server certificate for `quest.example.internal`. Desktop browsers can trust the CA on this PC, and Quest Browser will only treat Arissa as trusted if that CA is trusted on the headset. Without that trust, the page may still load behind a certificate warning, but microphone access remains unreliable or blocked.
 
 For a private tailnet route without public certificate transparency logs:
 
@@ -141,7 +141,7 @@ For a private tailnet route without public certificate transparency logs:
 powershell -ExecutionPolicy Bypass -File .\scripts\start-tailnet-private-quest.ps1 -GenerateCert
 ```
 
-That path reuses the same private CA but signs the certificate for this machine's Tailscale hostname, such as `msi.tail56f4a0.ts.net`. The Quest already knows how to resolve that hostname while it is on the tailnet, so router DNS is not required. The remaining trust requirement is the same: install `arissa-local-ca.pem` on the Quest so the headset accepts the certificate chain.
+That path reuses the same private CA but signs the certificate for this machine's Tailscale hostname, such as `device.tailnet.ts.net`. The Quest already knows how to resolve that hostname while it is on the tailnet, so router DNS is not required. The remaining trust requirement is the same: install `arissa-local-ca.pem` on the Quest so the headset accepts the certificate chain.
 
 ## Repo Layout
 

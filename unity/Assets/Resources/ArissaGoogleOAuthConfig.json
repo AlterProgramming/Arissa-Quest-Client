@@ -1,6 +1,6 @@
 ﻿{
-    "projectId":  "arissa-494409",
+    "projectId":  "example-project-123456",
     "buildVariant":  "production",
-    "debugClientId":  "527352577205-it0qu2qtf4eckdg94irbgr13i4l7i4ki.apps.googleusercontent.com",
-    "productionClientId":  "527352577205-sobn5342va839tu5laqa8kd9gvorojav.apps.googleusercontent.com"
+    "debugClientId":  "example-debug-client-id.apps.googleusercontent.com",
+    "productionClientId":  "example-production-client-id.apps.googleusercontent.com"
 }

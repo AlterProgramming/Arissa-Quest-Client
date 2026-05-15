@@ -38,7 +38,7 @@ Create or initialize the Unity project so this folder gains:
 Target path:
 
 ```text
-C:\Users\jeanj\Documents\Programming\Arissa\unity
+<repo_root>\unity
 ```
 
 Use a simple 3D/Core template. Do not start with a heavy sample template.
@@ -145,7 +145,7 @@ Relevant docs:
 Once the Unity editor and project exist, use:
 
 ```powershell
-cd C:\Users\jeanj\Documents\Programming\Arissa
+cd <repo_root>
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-unity-quest.ps1
 ```
 

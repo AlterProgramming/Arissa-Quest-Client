@@ -19,7 +19,7 @@ What it does **not** contain yet is a complete Unity project. You still need:
 ## Build Command
 
 ```powershell
-cd C:\Users\jeanj\Documents\Programming\Arissa
+cd <repo_root>
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-unity-quest.ps1
 ```
 

@@ -2,7 +2,7 @@ namespace Arissa.UnityClient
 {
     public static class ArissaBridgeDefaults
     {
-        public const string DefaultBridgeBaseUrl = "http://msi.tail56f4a0.ts.net:8786";
+        public const string DefaultBridgeBaseUrl = "http://quest.example.internal:8786";
         public const string BridgeBaseUrlPreferenceKey = "arissa.bridge.base-url";
 
         public static string NormalizeBridgeBaseUrl(string value)

@@ -34,7 +34,7 @@ function Resolve-QuestHostname {
     }
   }
 
-  throw "Unable to resolve a Quest HTTPS hostname automatically. Pass -Hostname <device.tailnet.ts.net> or set ARISSA_QUEST_HOSTNAME first."
+  throw "Unable to resolve a Quest HTTPS hostname automatically. Pass -Hostname <quest-hostname.example> or set ARISSA_QUEST_HOSTNAME first."
 }
 
 $resolvedHostname = Resolve-QuestHostname -ExplicitHostname $Hostname

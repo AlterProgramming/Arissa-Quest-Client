@@ -15,7 +15,7 @@ Once the `unity/` folder is a real Unity project and the editor is installed, Ar
 ## Install Only
 
 ```powershell
-cd C:\Users\jeanj\Documents\Programming\Arissa
+cd <repo_root>
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-unity-quest.ps1 -Launch
 ```
 
@@ -30,7 +30,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-unity-ques
 ## Build And Deploy
 
 ```powershell
-cd C:\Users\jeanj\Documents\Programming\Arissa
+cd <repo_root>
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\deploy-unity-quest.ps1
 ```
 
@@ -47,7 +47,7 @@ For the first intentional release, use the release wrapper instead of the plain 
 
 ```powershell
 . .\.secrets\arissa-release.env.ps1
-cd C:\Users\jeanj\Documents\Programming\Arissa
+cd <repo_root>
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\release-unity-quest.ps1 `
   -UnityExePath "C:\Program Files\Unity\Hub\Editor\6000.4.3f1\Editor\Unity.exe" `
   -PackageName "com.arissa.client" `
